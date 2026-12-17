@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (PORTFOLIO_PLAN.md, section 4) ---------- */
+:root {
+  /* Surfaces */
+  --bg: #0b0f1a;
+  --bg-elevated: #121829;
+  --bg-muted: #1a2238;
+  --border: #2a3350;
+
+  /* Text (all pass WCAG AA on --bg) */
+  --text: #e6eaf5;
+  --text-muted: #a3adc7;
+  --text-subtle: #7c86a3;
+
+  /* Accents and status */
+  --accent: #4fd1ff;
+  --accent-2: #a78bfa;
+  --success: #4ade80;
+  --danger: #f87171;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 700ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Map tokens to Tailwind utilities, e.g. bg-bg, text-text-muted, text-accent. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-muted: var(--bg-muted);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  /* Fonts are wired in app/layout.tsx via next/font */
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* keeps anchor targets clear of the sticky navbar */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion across the whole site (plan section 4.5). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
