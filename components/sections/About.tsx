@@ -1,9 +1,9 @@
 "use client";
 
 import { m } from "framer-motion";
-import { CountUp } from "@/components/motion/CountUp";
+import { AboutMetricCards } from "@/components/sections/AboutMetricCards";
 import { ease, viewport } from "@/lib/motion";
-import type { Stat } from "@/lib/types";
+import type { AboutMetrics } from "@/content/about";
 
 /** Key phrase: an accent highlighter stroke sweeps in behind it as it scrolls into view. */
 function Mark({ children }: { children: React.ReactNode }) {
@@ -35,14 +35,14 @@ function Paragraph({ children, index }: { children: React.ReactNode; index: numb
 
 interface AboutProps {
   facts: { key: string; value: string }[];
-  stats: Stat[];
+  metrics: AboutMetrics;
 }
 
 /**
  * About section: a short bio with highlighted key phrases, a "whoami" terminal card that
  * writes itself line by line, and count-up stats. Reduced motion shows everything at rest.
  */
-export function About({ facts, stats }: AboutProps) {
+export function About({ facts, metrics }: AboutProps) {
   return (
     <div>
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-5 lg:gap-14">
@@ -112,29 +112,7 @@ export function About({ facts, stats }: AboutProps) {
         </m.div>
       </div>
 
-      {/* Stats */}
-      <ul className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3">
-        {stats.map((stat, i) => (
-          <m.li
-            key={stat.label}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.6, ease: ease.out, delay: i * 0.1 }}
-            whileHover={{ y: -4 }}
-            className="group relative overflow-hidden rounded-lg border border-border bg-bg-elevated p-6 transition-colors duration-300 hover:border-accent/50"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute -right-10 -top-10 size-32 rounded-full bg-gradient-to-br from-accent/25 to-accent-2/25 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-            />
-            <p className="relative font-display text-5xl font-bold text-text">
-              <CountUp value={stat.value} suffix={stat.suffix} />
-            </p>
-            <p className="relative mt-2 text-sm text-text-muted">{stat.label}</p>
-          </m.li>
-        ))}
-      </ul>
+      <AboutMetricCards metrics={metrics} />
     </div>
   );
 }

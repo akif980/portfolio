@@ -13,6 +13,24 @@ export const projects: Project[] = [
     year: 2024,
     role: "Developer",
     problem: "Explore how far real-time 3D can go in the browser.",
+    overview: [
+      "A Medieval Castle is an interactive 3D scene that runs entirely in the browser. Visitors look around a stone castle with towers, walls and a bridge, and move through it with the mouse or touch, with no plugin or download.",
+      "I built it to learn how a real-time 3D scene fits together: a scene graph, a camera, lights, materials and a render loop that has to stay smooth on an ordinary laptop.",
+    ],
+    features: [
+      { title: "Free camera", text: "Orbit, zoom and pan around the castle with the mouse, or drag and pinch on touch screens." },
+      { title: "Lighting and shadows", text: "A directional light with soft shadows gives the stone walls depth and a time-of-day feel." },
+      { title: "Modelled scene", text: "Towers, walls, gate and bridge are built from reusable geometry, then textured to look like weathered stone." },
+      { title: "Responsive canvas", text: "The renderer resizes with the window and caps the pixel ratio so it stays fast on high-density screens." },
+    ],
+    challenges: [
+      { title: "Keeping the frame rate steady", text: "Shadows and many meshes slow a scene down fast. I merged repeated geometry, reused materials and limited the shadow map size." },
+      { title: "Making stone look real", text: "Flat colours looked like plastic. Texture maps and a bump map on the walls fixed that without adding polygons." },
+    ],
+    takeaways: [
+      "How a render loop, camera and scene graph work together in Three.js.",
+      "Why performance in 3D is mostly about draw calls, shadows and texture size.",
+    ],
     stack: ["Three.js", "JavaScript", "HTML", "CSS"],
     results: [],
     cover: {
@@ -32,13 +50,31 @@ export const projects: Project[] = [
     year: 2023,
     role: "Developer",
     problem: "Give buyers and renters one place to find vehicles.",
+    overview: [
+      "Run and Rent is a vehicle marketplace where people can buy a car or rent one for a few days. Sellers and rental owners list vehicles, and visitors browse, filter and contact them from one site.",
+      "It follows the MVC pattern in ASP.NET, with SQL Server holding users, vehicles, listings and bookings.",
+    ],
+    features: [
+      { title: "Buy or rent", text: "Every vehicle is marked for sale or for rent, with its own price and terms." },
+      { title: "Search and filters", text: "Filter by type, brand, price range and availability to narrow the list quickly." },
+      { title: "Accounts", text: "Users register, log in, post their own vehicles and manage their listings." },
+      { title: "Booking flow", text: "A renter picks dates, and the system checks that the vehicle is free before it confirms." },
+    ],
+    challenges: [
+      { title: "Overlapping bookings", text: "Two people could book the same car for the same days. I checked date ranges in the database query so a clash is rejected." },
+      { title: "Clean data model", text: "Sale and rental listings share most fields. I used one vehicle table with a listing type, which avoided duplicated tables." },
+    ],
+    takeaways: [
+      "How MVC separates models, views and controllers in a real project.",
+      "Designing relational tables and writing queries that protect data integrity.",
+    ],
     stack: ["ASP.NET", "MVC Framework", "SQL Server"],
     results: [],
     cover: {
-      src: "/images/projects/run-and-rent.jpg",
-      alt: "A white SUV parked beside a winding desert road",
+      src: "/images/projects/run-and-rent-garage.jpg",
+      alt: "A garage-style showroom with a red sports car on a platform and several more cars lined up behind it",
       width: 1200,
-      height: 800,
+      height: 710,
     },
     order: 2,
   },
@@ -51,13 +87,31 @@ export const projects: Project[] = [
     year: 2023,
     role: "Developer",
     problem: "Help travellers discover destinations and book tickets in one flow.",
+    overview: [
+      "Travel Diaries is a travel website where visitors explore tourist places, read about them and buy tickets without leaving the site.",
+      "It is a PHP and MySQL application, managed through phpMyAdmin, with a hand-written CSS layout that works on phones and desktops.",
+    ],
+    features: [
+      { title: "Destination pages", text: "Each place has photos, a description and practical details such as the best season to go." },
+      { title: "Ticket purchase", text: "Travellers choose a destination, date and number of tickets, then get an order summary." },
+      { title: "User accounts", text: "Sign up and log in to see past bookings and manage orders." },
+      { title: "Admin panel", text: "An admin adds or edits destinations and prices without touching the code." },
+    ],
+    challenges: [
+      { title: "Safe database access", text: "User input goes into SQL queries, so I used prepared statements to block SQL injection." },
+      { title: "Responsive layout", text: "Image-heavy pages broke on small screens. Flexible grids and scaled images fixed the layout." },
+    ],
+    takeaways: [
+      "Building a full create, read, update and delete flow in plain PHP.",
+      "Treating every form field as untrusted input.",
+    ],
     stack: ["PHP", "MySQL", "CSS", "phpMyAdmin", "Visual Studio"],
     results: [],
     cover: {
-      src: "/images/projects/travel-diaries.jpg",
-      alt: "A traveller standing below a towering sandstone cliff under a deep blue sky",
+      src: "/images/projects/travel-diaries-coast.jpg",
+      alt: "Aerial view of green hills ending in white sea cliffs above turquoise water",
       width: 1200,
-      height: 1800,
+      height: 1500,
     },
     order: 3,
   },
@@ -71,13 +125,31 @@ export const projects: Project[] = [
     year: 2023,
     role: "Developer",
     problem: "Let customers request IT products while managers run several shops.",
+    overview: [
+      "This desktop system handles requisitions for IT products such as laptops, monitors and accessories. Customers request what they need, and managers of different shops review the requests and track stock.",
+      "It is a Java application built in NetBeans, with its data in SQL Server.",
+    ],
+    features: [
+      { title: "Product requests", text: "Customers pick products and quantities and submit a requisition." },
+      { title: "Multi-shop management", text: "Each manager works on their own shop's stock and requests." },
+      { title: "Approval flow", text: "Requests move from pending to approved or rejected, with a record of who decided." },
+      { title: "Stock tracking", text: "Approving a request updates the stock count so shops don't over-promise." },
+    ],
+    challenges: [
+      { title: "Role-based screens", text: "Customers and managers need different screens. I split the interface by role at login." },
+      { title: "Keeping stock accurate", text: "Stock updates and approvals happen together, so I wrapped them in a database transaction." },
+    ],
+    takeaways: [
+      "Connecting a Java desktop app to SQL Server and designing the schema first.",
+      "Using transactions so related changes succeed or fail together.",
+    ],
     stack: ["Java JDK", "SQL Server Management Studio 2014", "NetBeans IDE"],
     results: [],
     cover: {
-      src: "/images/projects/it-store-requisition.jpg",
-      alt: "Close-up of a computer motherboard with capacitors and a coil",
+      src: "/images/projects/it-store-requisition-shop.jpg",
+      alt: "A row of desktop computers on a wooden display table in a computer store",
       width: 1200,
-      height: 800,
+      height: 1800,
     },
     order: 4,
   },
@@ -90,6 +162,24 @@ export const projects: Project[] = [
     year: 2022,
     role: "Developer",
     problem: "Let people buy and sell goods in online marketplaces from their phone.",
+    overview: [
+      "The Shopify App is an Android app for buying and selling goods in online marketplaces. Shoppers browse products and place orders, and sellers list items from the same app.",
+      "I built it in Kotlin with Android Studio, using native screens so scrolling and navigation feel smooth.",
+    ],
+    features: [
+      { title: "Product browsing", text: "A scrolling catalogue with images, prices and categories." },
+      { title: "Cart and checkout", text: "Add items to a cart, change quantities and review the total before ordering." },
+      { title: "Seller tools", text: "Sellers add products with photos, a price and a description." },
+      { title: "Search", text: "Find items by name or category from any screen." },
+    ],
+    challenges: [
+      { title: "Long product lists", text: "Loading everything at once was slow. A RecyclerView reuses rows, so long lists scroll smoothly." },
+      { title: "Screen sizes", text: "Layouts looked off on small phones. Constraint layouts and testing on several emulators fixed it." },
+    ],
+    takeaways: [
+      "Android app structure: activities, fragments and the lifecycle.",
+      "Testing on several screen sizes before calling a screen done.",
+    ],
     stack: ["Kotlin", "Android Studio"],
     results: [],
     cover: {
@@ -109,6 +199,24 @@ export const projects: Project[] = [
     year: 2020,
     role: "Developer",
     problem: "Let cafe customers order food through one system.",
+    overview: [
+      "The Cafe Management System replaces paper order slips. Customers choose items from the menu, the order is saved, and the staff see exactly what to prepare and what to charge.",
+      "It is a Java desktop application made in NetBeans 8.2, with MySQL storing the menu, orders and sales.",
+    ],
+    features: [
+      { title: "Digital menu", text: "Items are grouped by category, with prices the owner can edit." },
+      { title: "Order taking", text: "Add items to an order, change quantities and get the bill automatically." },
+      { title: "Order records", text: "Every order is stored, so the owner can look back at past sales." },
+      { title: "Staff login", text: "Only signed-in staff can change the menu or view sales." },
+    ],
+    challenges: [
+      { title: "Correct totals", text: "Quantities and prices had to add up every time. I computed the bill in one place and tested it with edge cases." },
+      { title: "Easy for staff", text: "A busy counter needs few clicks. I kept the order screen to one window." },
+    ],
+    takeaways: [
+      "My first complete Java and MySQL application, from schema to interface.",
+      "Designing for the person who will use it all day.",
+    ],
     stack: ["Java", "MySQL", "NetBeans 8.2"],
     results: [],
     cover: {
@@ -128,6 +236,24 @@ export const projects: Project[] = [
     year: 2020,
     role: "Developer",
     problem: "Build a small arcade game from scratch.",
+    overview: [
+      "Balloon Shooter is a small arcade game. Balloons float across the screen, and the player aims a bow and fires arrows to pop as many as possible.",
+      "It is written in C++ with the iGraphics library, so I handled drawing, input and timing myself.",
+    ],
+    features: [
+      { title: "Moving targets", text: "Balloons move at different speeds and directions to keep each round varied." },
+      { title: "Bow and arrow", text: "Aim with the mouse, shoot, and the arrow follows its own path." },
+      { title: "Collision detection", text: "The game checks every arrow against every balloon to register a hit." },
+      { title: "Score", text: "Points go up for each balloon popped, and the score shows on screen." },
+    ],
+    challenges: [
+      { title: "Smooth animation", text: "Movement depended on the machine's speed. I updated positions on a fixed timer so the game plays the same everywhere." },
+      { title: "Hit detection", text: "Arrows sometimes passed through fast balloons. I used a slightly larger hit area to fix it." },
+    ],
+    takeaways: [
+      "How a game loop updates, draws and reads input.",
+      "Breaking a larger program into small functions in C++.",
+    ],
     stack: ["C++", "iGraphics"],
     results: [],
     cover: {

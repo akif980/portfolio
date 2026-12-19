@@ -37,6 +37,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const previous = all[(index - 1 + all.length) % all.length];
   const next = all[(index + 1) % all.length];
 
+  // Section numbers follow whichever sections this project actually has.
+  let section = 0;
+  const num = () => String(++section).padStart(2, "0");
+
   return (
     <main id="main" className="flex-1 pb-24 pt-28">
       <Container>
@@ -60,15 +64,77 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <div className="space-y-16 lg:col-span-2">
             <Reveal>
               <h2 className="font-display text-2xl font-bold text-text">
-                <span className="font-mono text-base text-accent">01 /</span> The problem
+                <span className="font-mono text-base text-accent">{num()} /</span> Overview
               </h2>
-              <p className="mt-4 text-lg leading-relaxed text-text-muted">{project.problem}</p>
+              <p className="mt-4 text-lg font-medium leading-relaxed text-text">{project.problem}</p>
+              {project.overview?.map((paragraph) => (
+                <p key={paragraph} className="mt-4 text-lg leading-relaxed text-text-muted">
+                  {paragraph}
+                </p>
+              ))}
             </Reveal>
+
+            {project.features && project.features.length > 0 && (
+              <Reveal>
+                <h2 className="font-display text-2xl font-bold text-text">
+                  <span className="font-mono text-base text-accent">{num()} /</span> Key features
+                </h2>
+                <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {project.features.map((feature) => (
+                    <li
+                      key={feature.title}
+                      className="rounded-xl border border-border bg-bg-elevated p-5 transition-colors duration-300 hover:border-accent/50"
+                    >
+                      <h3 className="font-display text-lg font-semibold text-text">{feature.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-text-muted">{feature.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+
+            {project.challenges && project.challenges.length > 0 && (
+              <Reveal>
+                <h2 className="font-display text-2xl font-bold text-text">
+                  <span className="font-mono text-base text-accent">{num()} /</span> Challenges and how I solved them
+                </h2>
+                <ol className="mt-6 space-y-5 border-l border-border pl-6">
+                  {project.challenges.map((challenge) => (
+                    <li key={challenge.title} className="relative">
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-[29px] top-2 size-2 rounded-full bg-accent"
+                      />
+                      <h3 className="font-display text-lg font-semibold text-text">{challenge.title}</h3>
+                      <p className="mt-1 leading-relaxed text-text-muted">{challenge.text}</p>
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
+            )}
+
+            {project.takeaways && project.takeaways.length > 0 && (
+              <Reveal>
+                <h2 className="font-display text-2xl font-bold text-text">
+                  <span className="font-mono text-base text-accent">{num()} /</span> What I learned
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {project.takeaways.map((takeaway) => (
+                    <li key={takeaway} className="flex gap-3 leading-relaxed text-text-muted">
+                      <span aria-hidden="true" className="mt-0.5 font-mono text-accent">
+                        {">"}
+                      </span>
+                      {takeaway}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
 
             {project.results.length > 0 && (
               <Reveal>
                 <h2 className="font-display text-2xl font-bold text-text">
-                  <span className="font-mono text-base text-accent">02 /</span> Results
+                  <span className="font-mono text-base text-accent">{num()} /</span> Results
                 </h2>
                 <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {project.results.map((result) => (
@@ -102,8 +168,20 @@ export default async function ProjectPage({ params }: { params: Params }) {
             )}
           </div>
 
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <Reveal delay={0.1}>
+              <dl className="rounded-xl border border-border bg-bg-elevated p-6 font-mono text-sm">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-text-subtle">role</dt>
+                  <dd className="text-text">{project.role}</dd>
+                </div>
+                <div className="mt-3 flex justify-between gap-4">
+                  <dt className="text-text-subtle">year</dt>
+                  <dd className="text-text">{project.year}</dd>
+                </div>
+              </dl>
+            </Reveal>
+            <Reveal delay={0.15}>
               <div className="rounded-xl border border-border bg-bg-elevated p-6">
                 <h2 className="font-mono text-sm text-text-subtle">{"// built with"}</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">

@@ -23,6 +23,11 @@ export interface Metric {
   value: string;
 }
 
+export interface ProjectPoint {
+  title: string;
+  text: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -32,6 +37,11 @@ export interface Project {
   year: number;
   role: string;
   problem: string;
+  /** Longer write-up, one string per paragraph. */
+  overview?: string[];
+  features?: ProjectPoint[];
+  challenges?: ProjectPoint[];
+  takeaways?: string[];
   stack: string[];
   results: Metric[];
   /** Optional until real screenshots exist; cards fall back to a generated visual. */

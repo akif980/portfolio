@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { Contact } from "@/components/sections/Contact";
 import { About } from "@/components/sections/About";
-import { aboutFacts, aboutStats } from "@/content/about";
+import { aboutFacts, aboutMetrics } from "@/content/about";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
@@ -34,7 +34,7 @@ export default function Home() {
             <SectionHeading id="about-title" index="01" title="About" />
           </Reveal>
           <div className="mt-10">
-            <About facts={aboutFacts} stats={aboutStats} />
+            <About facts={aboutFacts} metrics={aboutMetrics} />
           </div>
         </Container>
       </section>

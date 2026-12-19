@@ -14,7 +14,7 @@ export const site = {
   availability: "[Open to full-time roles and freelance projects.]",
   email: "fahimfaisal.bcl@gmail.com",
   // Master switch for the contact form (UI and /api/contact). Set to true once delivery is set up.
-  contactFormEnabled: false,
+  contactFormEnabled: true,
   // Used for metadataBase, sitemap, and canonical URLs. Set per environment.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 };
