@@ -5,7 +5,11 @@ export type ProjectCategory =
   | "dashboards"
   | "mobile"
   | "apis"
-  | "open-source";
+  | "open-source"
+  | "testing"
+  | "3d-web"
+  | "games"
+  | "desktop";
 
 export interface ImageAsset {
   src: string;
@@ -30,7 +34,8 @@ export interface Project {
   problem: string;
   stack: string[];
   results: Metric[];
-  cover: ImageAsset;
+  /** Optional until real screenshots exist; cards fall back to a generated visual. */
+  cover?: ImageAsset;
   screenshots?: ImageAsset[];
   liveUrl?: string;
   repoUrl?: string;
@@ -44,6 +49,7 @@ export interface Experience {
   role: string;
   company: string;
   companyUrl?: string;
+  logo?: ImageAsset;
   location: string;
   start: string; // ISO "2023-03"
   end: string | "present"; // ISO "2024-11" or "present"
@@ -67,6 +73,14 @@ export interface Expertise {
   description: string;
   icon: string; // Lucide icon name, e.g. "layout-dashboard"
   tags: string[];
+  /** Fake terminal line typed out on the card, e.g. "npm run dev". Decorative. */
+  command: string;
+  /** Output shown after the command finishes, e.g. "ready". */
+  result: string;
+  /** Two or three concrete things this covers. */
+  highlights: string[];
+  /** Theme color for the card's glow, border and icon ring. */
+  tone: "accent" | "accent-2" | "success";
 }
 
 export interface Social {
@@ -79,6 +93,14 @@ export interface Stat {
   value: number;
   suffix?: string;
   label: string;
+}
+
+export interface Logo {
+  name: string;
+  /** Path to a monochrome SVG in public/. Without it, `name` renders as a text wordmark. */
+  src?: string;
+  width?: number;
+  height?: number;
 }
 
 export interface NavLink {

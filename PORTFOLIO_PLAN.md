@@ -299,7 +299,7 @@ All text/background pairs must meet WCAG AA: 4.5:1 for body text, 3:1 for large 
 
 Verify all pairs with a contrast checker before finalizing. If `--text-subtle` fails on a custom surface, use `--text-muted` there.
 
-**Light theme (optional, stretch):** Invert surfaces (`--bg: #F7F8FC`, `--text: #0B0F1A`), keep the same accent hues darkened by ~15% to hold contrast.
+**Light theme (BUILT — `html[data-theme="light"]`, circular-reveal toggle in the navbar):** Invert surfaces (`--bg: #F7F8FC`, `--text: #0B0F1A`), keep the same accent hues darkened by ~15% to hold contrast.
 
 **Theming mechanism:** CSS custom properties on `:root`. Theme class toggled on `<html>`. Default is dark regardless of OS preference unless the light theme is built.
 
@@ -1033,5 +1033,5 @@ The stack in the request is used as-is. Deviations, if any, must be recorded her
 - [ ] Testimonials available? (If not, section is hidden.)
 - [ ] Logos for the social-proof strip: permission to use company logos?
 - [ ] Contact method: Formspree, route handler, or email only?
-- [ ] Light theme in v1 or stretch?
+- [x] Light theme in v1 or stretch? — built in v1
 - [ ] Domain name

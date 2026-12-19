@@ -10,19 +10,25 @@ export function Footer() {
           © {new Date().getFullYear()} {site.name}
         </p>
 
-        <nav aria-label="Footer" className="flex flex-wrap justify-center gap-4 font-mono">
+        <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-2 font-mono">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-accent">
+            <Link
+              key={link.href}
+              href={link.href}
+              className="inline-flex min-h-11 items-center px-2 hover:text-accent"
+            >
               {link.label}
             </Link>
           ))}
-          {socials.map((social) => (
+          {socials
+            .filter((social) => !social.href.includes("["))
+            .map((social) => (
             <a
               key={social.href}
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-accent"
+              className="inline-flex min-h-11 items-center px-2 hover:text-accent"
             >
               {social.label}
             </a>

@@ -14,6 +14,8 @@ interface SplitTextProps {
   stagger?: number;
   /** Animate on page load instead of when scrolled into view. */
   onMount?: boolean;
+  /** Take control: play when true, rest hidden when false. Overrides `onMount` and scroll. */
+  play?: boolean;
   className?: string;
 }
 
@@ -24,7 +26,7 @@ const piece: Variants = {
 
 /**
  * Masked text reveal: each character (or word) rises out of a clipped line.
- * Screen readers get the full text from `aria-label`; the split pieces are hidden from them.
+ * Screen readers get the full text from a visually hidden copy; the split pieces are hidden from them.
  */
 export function SplitText({
   text,
@@ -32,6 +34,7 @@ export function SplitText({
   delay = 0,
   stagger,
   onMount = false,
+  play,
   className,
 }: SplitTextProps) {
   const step = stagger ?? (by === "char" ? staggerTokens.chars : staggerTokens.items);
@@ -42,18 +45,21 @@ export function SplitText({
     visible: { transition: { staggerChildren: step, delayChildren: delay } },
   };
 
-  const trigger = onMount
-    ? { animate: "visible" }
-    : { whileInView: "visible", viewport };
+  const trigger =
+    play !== undefined
+      ? { animate: play ? "visible" : "hidden" }
+      : onMount
+        ? { animate: "visible" }
+        : { whileInView: "visible", viewport };
 
   return (
     <m.span
       className={cn("inline-block", className)}
-      aria-label={text}
       variants={container}
       initial="hidden"
       {...trigger}
     >
+      <span className="sr-only">{text}</span>
       {words.map((word, wordIndex) => (
         <span key={`${word}-${wordIndex}`} aria-hidden="true">
           {/* The mask clips the rising pieces. Padding and negative margin keep descenders visible. */}

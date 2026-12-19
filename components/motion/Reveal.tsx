@@ -12,6 +12,8 @@ interface RevealProps {
   delay?: number;
   /** Animate on page load instead of when scrolled into view. */
   onMount?: boolean;
+  /** Take control: play when true, rest hidden when false. Overrides `onMount` and scroll. */
+  play?: boolean;
   className?: string;
 }
 
@@ -22,11 +24,15 @@ export function Reveal({
   distance = 24,
   delay = 0,
   onMount = false,
+  play,
   className,
 }: RevealProps) {
-  const trigger = onMount
-    ? { animate: "visible" }
-    : { whileInView: "visible", viewport };
+  const trigger =
+    play !== undefined
+      ? { animate: play ? "visible" : "hidden" }
+      : onMount
+        ? { animate: "visible" }
+        : { whileInView: "visible", viewport };
 
   return (
     <m.div
